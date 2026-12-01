@@ -1286,22 +1286,33 @@ var APPROVED_PROVIDERS = [];
         }
         function loadApproved(){
           if(typeof fetch !== 'function'){ APPROVED_LOADED = true; hideDirLoading(); refresh(); flushPendingNoResult(); return; }
-          fetch(SHEETS_CSV_URL).then(function(res){
-            if(!res.ok) throw new Error('csv');
-            return res.text();
-          }).then(function(text){
-            APPROVED_PROVIDERS = buildApproved(parseCSV(text));
-            APPROVED_LOADED = true;
-            hideDirLoading();
-            refresh();
-            flushPendingNoResult();
-          }).catch(function(){
-            /* Si el CSV falla, el directorio curado sigue visible sin romperse. */
-            APPROVED_LOADED = true;
-            hideDirLoading();
-            refresh();
-            flushPendingNoResult();
-          });
+          /* La carga de la hoja es intermitente: un fallo de red o una respuesta
+             vacía dejaba fuera a los aprobados y el contador bajaba (visto el
+             2026-12-01: marcó 112 en vez de 117). Se reintenta hasta 3 veces
+             (al momento, 1 s y 3 s) antes de seguir solo con el curado. */
+          var delays = [0, 1000, 3000];
+          function attempt(i){
+            fetch(SHEETS_CSV_URL + '&cb=' + Date.now()).then(function(res){
+              if(!res.ok) throw new Error('csv');
+              return res.text();
+            }).then(function(text){
+              var list = buildApproved(parseCSV(text));
+              if(!list.length) throw new Error('empty');
+              APPROVED_PROVIDERS = list;
+              APPROVED_LOADED = true;
+              hideDirLoading();
+              refresh();
+              flushPendingNoResult();
+            }).catch(function(){
+              if(i < delays.length - 1){ setTimeout(function(){ attempt(i + 1); }, delays[i + 1]); return; }
+              /* Si el CSV falla tras los reintentos, el directorio curado sigue visible sin romperse. */
+              APPROVED_LOADED = true;
+              hideDirLoading();
+              refresh();
+              flushPendingNoResult();
+            });
+          }
+          attempt(0);
         }
         var dirBody = document.getElementById('dirBody');
         function normTxt(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
