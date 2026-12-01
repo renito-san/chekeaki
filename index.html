@@ -766,12 +766,13 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
           { name:'Mudanzas', icon:'<path d="M1 8h13v9H1z"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>' },
           { name:'Jardinería', icon:'<path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-11 5 3 8 7 8 11a7 7 0 0 1-7 7"/><path d="M12 22v-9"/>' },
           { name:'Reparación de neveras', icon:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12"/><path d="M9 5v2M9 13v3"/>' },
-          { name:'Pintura', icon:'<rect x="3" y="3" width="14" height="7" rx="1"/><path d="M17 6h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H10v3"/><rect x="9" y="14" width="2.5" height="7" rx="1"/>' }
+          { name:'Pintura', icon:'<rect x="3" y="3" width="14" height="7" rx="1"/><path d="M17 6h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H10v3"/><rect x="9" y="14" width="2.5" height="7" rx="1"/>' },
+          { name:'Puertas, Ventanas y Garaje', icon:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><circle cx="13" cy="12" r="1" fill="currentColor" stroke="none"/>' }
         ];
         var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         function scrollToDir(){ var el = document.getElementById('dirSection'); if(el) el.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block:'start' }); }
         function catSlug(name){ return (name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,''); }
-        var CAT_COLORS = { plomero:['#1d4ed8','#dbeafe'], electricista:['#b45309','#fef3c7'], mecanico:['#334155','#e2e8f0'], gomera:['#111827','#e5e7eb'], limpieza:['#db2777','#fce7f3'], handyman:['#ea580c','#ffedd5'], aireacondicionado:['#0f766e','#ccfbf1'], selladodetecho:['#9a3412','#fde8dd'], exterminador:['#4d7c0f','#ecfccb'], cerrajero:['#854d0e','#fef08a'], grua:['#b91c1c','#fee2e2'], alquilerdeherramientas:['#4338ca','#e0e7ff'], mudanzas:['#7c3aed','#ede9fe'], jardineria:['#15803d','#dcfce7'], reparaciondeneveras:['#0284c7','#e0f2fe'], pintura:['#c026d3','#fae8ff'] };
+        var CAT_COLORS = { plomero:['#1d4ed8','#dbeafe'], electricista:['#b45309','#fef3c7'], mecanico:['#334155','#e2e8f0'], gomera:['#111827','#e5e7eb'], limpieza:['#db2777','#fce7f3'], handyman:['#ea580c','#ffedd5'], aireacondicionado:['#0f766e','#ccfbf1'], selladodetecho:['#9a3412','#fde8dd'], exterminador:['#4d7c0f','#ecfccb'], cerrajero:['#854d0e','#fef08a'], grua:['#b91c1c','#fee2e2'], alquilerdeherramientas:['#4338ca','#e0e7ff'], mudanzas:['#7c3aed','#ede9fe'], jardineria:['#15803d','#dcfce7'], reparaciondeneveras:['#0284c7','#e0f2fe'], pintura:['#c026d3','#fae8ff'], puertasventanasygaraje:['#065f46','#d1fae5'] };
         var catsEl = document.getElementById('cats');
         CATS.forEach(function(c){
           var b = document.createElement('button');
@@ -848,7 +849,11 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
           ['mudanza','servicio mudanzas'],
           ['jardineria','servicio jardinería'],
           ['pintura','pintor servicio pintura'],
-          ['pintor','pintor servicio pintura']
+          ['pintor','pintor servicio pintura'],
+          ['puertas ventanas y garaje','fabricación puertas ventanas aluminio servicio puertas de garaje'],
+          ['puerta de garaje','servicio puertas de garaje motores'],
+          ['ventanas','fabricación ventanas aluminio servicio'],
+          ['puertas','fabricación puertas aluminio servicio']
         ];
         /* La clave más larga gana: «limpieza de cisterna» antes que «limpieza». */
         SERVICE_QUERIES.sort(function(a,b){ return b[0].length - a[0].length; });
@@ -971,7 +976,7 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
       {cat:'Mudanzas', name:'Mudanzas Rey PR', type:'cobertura', towns:['Arroyo','Guayama','Maunabo','Patillas','Yabucoa'], addr:'Cobertura en todo Puerto Rico (base en Trujillo Alto)', phone:'787-996-9243', website:'https://mudanzasreypr.com/', verified:'2026-11-06', rating:null, hours:'Lun–Sáb 8 AM–5 PM', note:'Mudanzas en los 78 pueblos, camiones cerrados, 25+ años · oficina: 787-526-5112 · empresa de cobertura — no es un taller local.'},{cat:'Mudanzas', name:'Danny’s Mudanzas Inc', type:'cobertura', towns:['Patillas','Guayama','Arroyo','Maunabo','Yabucoa'], addr:'Cobertura en todo Puerto Rico', phone:'939-248-4887', verified:'2026-11-06', rating:null, hours:'Lun–Vie · 7:00 AM–6:00 PM · Sáb · 7:00 AM–4:00 PM', note:'Mudanzas con cobertura en los 78 municipios · empresa de cobertura.'},
           {cat:'Jardinería',name:'El Roble Landscape maintenance & services LLC',type:'local',towns:['Patillas'],addr:'Patillas',phone:'+1 787-380-5080',verified:'2026-11-04',rating:null,hours:null,note:'Mantenimiento de patios y jardines, limpieza de patios'},
                         {cat:'Handyman', name:'B&C Service And More', type:'cobertura', towns:['Patillas','Guayama','Arroyo','Maunabo','Yabucoa'], addr:'Cobertura en todo Puerto Rico', phone:'939-271-1320', wa:true, verified:'2026-11-08', rating:null, hours:'24/7', note:'Construcción, remodelación y mantenimiento del hogar. Cotizaciones gratis · Instagram @bcserviceandmore.'},
-                         {cat:'Handyman', name:'MIW All Services LLC', type:'local', towns:['Patillas'], addr:'Calle Jesús T Piñero #10, Patillas', phone:'787-486-7635', wa:true, verified:'2026-11-10', rating:null, hours:null, note:'Fabricantes de puertas, ventanas y más (Doors, Windows & More).'},
+                         {cat:'Puertas, Ventanas y Garaje', name:'MIW All Services LLC', type:'local', towns:['Patillas'], addr:'Calle Jesús T Piñero #10, Patillas', phone:'787-486-7635', wa:true, verified:'2026-11-10', rating:null, hours:'Lun–Vie · 8:00 AM–5:00 PM · Sáb · 8:00 AM–4:00 PM', note:'Fabricantes de puertas, ventanas y puertas de garaje en aluminio a la medida (Doors, Windows & More) · financiamiento disponible.'},
                          {cat:'Electricista', name:'B&C Service And More', type:'cobertura', towns:['Patillas','Guayama','Arroyo','Maunabo','Yabucoa'], addr:'Cobertura en todo Puerto Rico', phone:'939-271-1320', wa:true, verified:'2026-11-08', rating:null, hours:'24/7', note:'Trabajos de electricidad dentro de sus servicios de remodelación y mantenimiento. Cotizaciones gratis · Instagram @bcserviceandmore.'},
                          {cat:'Plomero', name:'B&C Service And More', type:'cobertura', towns:['Patillas','Guayama','Arroyo','Maunabo','Yabucoa'], addr:'Cobertura en todo Puerto Rico', phone:'939-271-1320', wa:true, verified:'2026-11-08', rating:null, hours:'24/7', note:'Trabajos de plomería dentro de sus servicios de remodelación y mantenimiento. Cotizaciones gratis · Instagram @bcserviceandmore.'},
                          {cat:'Plomero', name:'Plomería J Fonte', type:'cobertura', towns:['Patillas','Guayama','Arroyo','Maunabo','Yabucoa'], addr:'Cobertura en el sureste', phone:'939-290-8771', verified:'2026-11-13', rating:null, hours:null, note:'Plomería residencial y comercial: destapes, certificaciones, calentadores y cisternas · tel. alterno: 939-405-7788.'},
@@ -1293,7 +1298,7 @@ var APPROVED_PROVIDERS = [];
         function normTxt(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
                            
              /* Sinonimos de busqueda -> categoria. */
-        var CAT_SYNONYMS = { mudanza:'Mudanzas', sellado:'Sellado de techo', aire:'Aire acondicionado', nevera:'Reparación de neveras', herramientas:'Alquiler de herramientas', goma:'Gomera', fumigacion:'Exterminador', llaves:'Cerrajero', 'placas solares':'Limpieza', 'paneles solares':'Limpieza', placas:'Limpieza', paneles:'Limpieza', remolque:'Grúa', towing:'Grúa', winche:'Grúa' };
+        var CAT_SYNONYMS = { puerta:'Puertas, Ventanas y Garaje', puertas:'Puertas, Ventanas y Garaje', ventana:'Puertas, Ventanas y Garaje', ventanas:'Puertas, Ventanas y Garaje', garaje:'Puertas, Ventanas y Garaje', porton:'Puertas, Ventanas y Garaje', portones:'Puertas, Ventanas y Garaje', screen:'Puertas, Ventanas y Garaje', screens:'Puertas, Ventanas y Garaje', escrin:'Puertas, Ventanas y Garaje', tormentera:'Puertas, Ventanas y Garaje', tormenteras:'Puertas, Ventanas y Garaje', mudanza:'Mudanzas', sellado:'Sellado de techo', aire:'Aire acondicionado', nevera:'Reparación de neveras', herramientas:'Alquiler de herramientas', goma:'Gomera', fumigacion:'Exterminador', llaves:'Cerrajero', 'placas solares':'Limpieza', 'paneles solares':'Limpieza', placas:'Limpieza', paneles:'Limpieza', remolque:'Grúa', towing:'Grúa', winche:'Grúa' };
               function catSynonym(q){ return CAT_SYNONYMS[q] || null; }
         /* Frases de problema -> categoria: la gente busca por su problema
            («no tengo agua»), no por el oficio. Se revisan por contenido
@@ -1313,6 +1318,7 @@ var APPROVED_PROVIDERS = [];
           ['no prende','Mecánico'], ['no arranca','Mecánico'],
           ['quede fuera','Cerrajero'], ['perdi las llaves','Cerrajero'], ['llaves dentro','Cerrajero'], ['cerradura','Cerrajero'],
           ['goma vacia','Gomera'], ['pinchada','Gomera'], ['se pincho','Gomera'], ['me pincho','Gomera'], ['goma explotada','Gomera'],
+          ['puerta de garaje','Puertas, Ventanas y Garaje'], ['porton electrico','Puertas, Ventanas y Garaje'], ['motor de garaje','Puertas, Ventanas y Garaje'], ['control de garaje','Puertas, Ventanas y Garaje'], ['ventana rota','Puertas, Ventanas y Garaje'], ['screen roto','Puertas, Ventanas y Garaje'], ['no abre el porton','Puertas, Ventanas y Garaje'],
           ['gotera','Sellado de techo'], ['filtracion','Sellado de techo'], ['se filtra','Sellado de techo'], ['llueve dentro','Sellado de techo'],
           ['cortar la grama','Jardinería'], ['cortar grama','Jardinería'], ['podar','Jardinería'], ['desyerbar','Jardinería'], ['deshierbar','Jardinería'],
           ['lavado a presion','Limpieza'], ['limpiar','Limpieza'],
@@ -2166,6 +2172,7 @@ wa.addEventListener('click', function(){ trackEvent('whatsapp', p.name, p.cat, t
           { re:/electric|breaker|\bluz\b|enchufe/i, s:'Electricista' },
           { re:/aire acondicionado|\ba\/c\b|acondicionador|aire/i, s:'Aire acondicionado' },
           { re:/nevera|refrigerador/i, s:'Reparación de neveras' },
+          { re:/puerta de garaje|port[oó]n|garaje|ventanas?|puertas?|tormenteras?|escrines?|screens?/i, s:'Puertas, Ventanas y Garaje' },
           { re:/mecanic|\bcarro\b|\bauto\b|\bmotor\b/i, s:'Mecánico' },
           { re:/\bgoma|llanta|ponche/i, s:'Gomera' },
           { re:/llave|cerraj/i, s:'Cerrajero' },
