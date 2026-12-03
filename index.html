@@ -160,6 +160,7 @@
       .cat-btn[data-cat="reparaciondeneveras"]{--cat:#0284c7;--cat-bg:#e0f2fe}
       .cat-btn[data-cat="pintura"]{--cat:#c026d3;--cat-bg:#fae8ff}
       .cat-btn[data-cat="puertasventanasygaraje"]{--cat:#065f46;--cat-bg:#d1fae5}
+      .cat-btn[data-cat="ferreteria"]{--cat:#713f12;--cat-bg:#fef9c3}
       @media (prefers-color-scheme: dark){
         .cat-btn[data-cat="plomero"]{--cat:#60a5fa;--cat-bg:#172554}
         .cat-btn[data-cat="electricista"]{--cat:#fbbf24;--cat-bg:#451a03}
@@ -178,6 +179,7 @@
         .cat-btn[data-cat="reparaciondeneveras"]{--cat:#38bdf8;--cat-bg:#082f49}
         .cat-btn[data-cat="pintura"]{--cat:#f0abfc;--cat-bg:#4a044e}
         .cat-btn[data-cat="puertasventanasygaraje"]{--cat:#34d399;--cat-bg:#022c22}
+        .cat-btn[data-cat="ferreteria"]{--cat:#fde047;--cat-bg:#422006}
         .cat-btn svg{background:#0d1513;box-shadow:none}
       }
       @media (max-width:520px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat-btn{font-size:.89rem;min-height:98px;padding:12px 4px 10px;border-radius:17px}.cat-btn svg{width:44px;height:44px;padding:2px}.cat-tag{padding:3px 6px}}
@@ -774,12 +776,13 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
           { name:'Jardinería', icon:'<path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-11 5 3 8 7 8 11a7 7 0 0 1-7 7"/><path d="M12 22v-9"/>' },
           { name:'Reparación de neveras', icon:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12"/><path d="M9 5v2M9 13v3"/>' },
           { name:'Pintura', icon:'<rect x="3" y="3" width="14" height="7" rx="1"/><path d="M17 6h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H10v3"/><rect x="9" y="14" width="2.5" height="7" rx="1"/>' },
-          { name:'Puertas, Ventanas y Garaje', icon:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><circle cx="13" cy="12" r="1" fill="currentColor" stroke="none"/>' }
+          { name:'Puertas, Ventanas y Garaje', icon:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><circle cx="13" cy="12" r="1" fill="currentColor" stroke="none"/>' },
+          { name:'Ferretería', icon:'<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>' }
         ];
         var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         function scrollToDir(){ var el = document.getElementById('dirSection'); if(el) el.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block:'start' }); }
         function catSlug(name){ return (name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,''); }
-        var CAT_COLORS = { plomero:['#1d4ed8','#dbeafe'], electricista:['#b45309','#fef3c7'], mecanico:['#334155','#e2e8f0'], gomera:['#111827','#e5e7eb'], limpieza:['#db2777','#fce7f3'], handyman:['#ea580c','#ffedd5'], aireacondicionado:['#0f766e','#ccfbf1'], selladodetecho:['#9a3412','#fde8dd'], exterminador:['#4d7c0f','#ecfccb'], cerrajero:['#854d0e','#fef08a'], grua:['#b91c1c','#fee2e2'], alquilerdeherramientas:['#4338ca','#e0e7ff'], mudanzas:['#7c3aed','#ede9fe'], jardineria:['#15803d','#dcfce7'], reparaciondeneveras:['#0284c7','#e0f2fe'], pintura:['#c026d3','#fae8ff'], puertasventanasygaraje:['#065f46','#d1fae5'] };
+        var CAT_COLORS = { plomero:['#1d4ed8','#dbeafe'], electricista:['#b45309','#fef3c7'], mecanico:['#334155','#e2e8f0'], gomera:['#111827','#e5e7eb'], limpieza:['#db2777','#fce7f3'], handyman:['#ea580c','#ffedd5'], aireacondicionado:['#0f766e','#ccfbf1'], selladodetecho:['#9a3412','#fde8dd'], exterminador:['#4d7c0f','#ecfccb'], cerrajero:['#854d0e','#fef08a'], grua:['#b91c1c','#fee2e2'], alquilerdeherramientas:['#4338ca','#e0e7ff'], mudanzas:['#7c3aed','#ede9fe'], jardineria:['#15803d','#dcfce7'], reparaciondeneveras:['#0284c7','#e0f2fe'], pintura:['#c026d3','#fae8ff'], puertasventanasygaraje:['#065f46','#d1fae5'], ferreteria:['#713f12','#fef9c3'] };
         var catsEl = document.getElementById('cats');
         CATS.forEach(function(c){
           var b = document.createElement('button');
@@ -860,7 +863,10 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
           ['puertas ventanas y garaje','fabricación puertas ventanas aluminio servicio puertas de garaje'],
           ['puerta de garaje','servicio puertas de garaje motores'],
           ['ventanas','fabricación ventanas aluminio servicio'],
-          ['puertas','fabricación puertas aluminio servicio']
+          ['puertas','fabricación puertas aluminio servicio'],
+          ['ferreteria','materiales de construcción herramientas pinturas plomería electricidad'],
+          ['materiales de construccion','cemento arena piedra varilla bloques ferretería'],
+          ['tornillos','tornillería tornillos tuercas ferretería']
         ];
         /* La clave más larga gana: «limpieza de cisterna» antes que «limpieza». */
         SERVICE_QUERIES.sort(function(a,b){ return b[0].length - a[0].length; });
@@ -1323,7 +1329,7 @@ var APPROVED_PROVIDERS = [];
         function normTxt(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
                            
              /* Sinonimos de busqueda -> categoria. */
-        var CAT_SYNONYMS = { puerta:'Puertas, Ventanas y Garaje', puertas:'Puertas, Ventanas y Garaje', ventana:'Puertas, Ventanas y Garaje', ventanas:'Puertas, Ventanas y Garaje', garaje:'Puertas, Ventanas y Garaje', porton:'Puertas, Ventanas y Garaje', portones:'Puertas, Ventanas y Garaje', screen:'Puertas, Ventanas y Garaje', screens:'Puertas, Ventanas y Garaje', escrin:'Puertas, Ventanas y Garaje', tormentera:'Puertas, Ventanas y Garaje', tormenteras:'Puertas, Ventanas y Garaje', mudanza:'Mudanzas', sellado:'Sellado de techo', aire:'Aire acondicionado', nevera:'Reparación de neveras', herramientas:'Alquiler de herramientas', goma:'Gomera', fumigacion:'Exterminador', llaves:'Cerrajero', 'placas solares':'Limpieza', 'paneles solares':'Limpieza', placas:'Limpieza', paneles:'Limpieza', remolque:'Grúa', towing:'Grúa', winche:'Grúa' };
+        var CAT_SYNONYMS = { ferreteria:'Ferretería', materiales:'Ferretería', tornillo:'Ferretería', tornillos:'Ferretería', puerta:'Puertas, Ventanas y Garaje', puertas:'Puertas, Ventanas y Garaje', ventana:'Puertas, Ventanas y Garaje', ventanas:'Puertas, Ventanas y Garaje', garaje:'Puertas, Ventanas y Garaje', porton:'Puertas, Ventanas y Garaje', portones:'Puertas, Ventanas y Garaje', screen:'Puertas, Ventanas y Garaje', screens:'Puertas, Ventanas y Garaje', escrin:'Puertas, Ventanas y Garaje', tormentera:'Puertas, Ventanas y Garaje', tormenteras:'Puertas, Ventanas y Garaje', mudanza:'Mudanzas', sellado:'Sellado de techo', aire:'Aire acondicionado', nevera:'Reparación de neveras', herramientas:'Alquiler de herramientas', goma:'Gomera', fumigacion:'Exterminador', llaves:'Cerrajero', 'placas solares':'Limpieza', 'paneles solares':'Limpieza', placas:'Limpieza', paneles:'Limpieza', remolque:'Grúa', towing:'Grúa', winche:'Grúa' };
               function catSynonym(q){ return CAT_SYNONYMS[q] || null; }
         /* Frases de problema -> categoria: la gente busca por su problema
            («no tengo agua»), no por el oficio. Se revisan por contenido
@@ -1344,6 +1350,7 @@ var APPROVED_PROVIDERS = [];
           ['quede fuera','Cerrajero'], ['perdi las llaves','Cerrajero'], ['llaves dentro','Cerrajero'], ['cerradura','Cerrajero'],
           ['goma vacia','Gomera'], ['pinchada','Gomera'], ['se pincho','Gomera'], ['me pincho','Gomera'], ['goma explotada','Gomera'],
           ['puerta de garaje','Puertas, Ventanas y Garaje'], ['porton electrico','Puertas, Ventanas y Garaje'], ['motor de garaje','Puertas, Ventanas y Garaje'], ['control de garaje','Puertas, Ventanas y Garaje'], ['ventana rota','Puertas, Ventanas y Garaje'], ['screen roto','Puertas, Ventanas y Garaje'], ['no abre el porton','Puertas, Ventanas y Garaje'],
+          ['necesito materiales','Ferretería'], ['comprar materiales','Ferretería'], ['ferreteria cerca','Ferretería'],
           ['gotera','Sellado de techo'], ['filtracion','Sellado de techo'], ['se filtra','Sellado de techo'], ['llueve dentro','Sellado de techo'],
           ['cortar la grama','Jardinería'], ['cortar grama','Jardinería'], ['podar','Jardinería'], ['desyerbar','Jardinería'], ['deshierbar','Jardinería'],
           ['lavado a presion','Limpieza'], ['limpiar','Limpieza'],
@@ -2198,6 +2205,7 @@ wa.addEventListener('click', function(){ trackEvent('whatsapp', p.name, p.cat, t
           { re:/aire acondicionado|\ba\/c\b|acondicionador|aire/i, s:'Aire acondicionado' },
           { re:/nevera|refrigerador/i, s:'Reparación de neveras' },
           { re:/puerta de garaje|port[oó]n|garaje|ventanas?|puertas?|tormenteras?|escrines?|screens?/i, s:'Puertas, Ventanas y Garaje' },
+          { re:/ferreter|materiales de construcci|torniller/i, s:'Ferretería' },
           { re:/mecanic|\bcarro\b|\bauto\b|\bmotor\b/i, s:'Mecánico' },
           { re:/\bgoma|llanta|ponche/i, s:'Gomera' },
           { re:/llave|cerraj/i, s:'Cerrajero' },
