@@ -1910,14 +1910,17 @@ wa.addEventListener('click', function(){ trackEvent('whatsapp', p.name, p.cat, t
             var out = list.slice();
             if(openNow) out = out.filter(function(p){ return hasScheduleToday(p); });
             if(sort !== 'rated' && town !== '__zona'){
-              /* Orden por localización (aprobado por René el 2026-11-22): con un
-                 pueblo elegido, primero los negocios locales de ese pueblo y
-                 después los de cobertura; dentro de cada grupo se mantiene el
-                 orden actual de la lista. El orden por calificación, cuando la
-                 persona lo activa, manda sobre este. */
+              /* Orden por localización + calificación (aprobado por René el 2026-12-07; la localización viene de su aprobación del 2026-11-22): con un pueblo elegido, primero los negocios locales de ese pueblo y después los de cobertura; dentro de cada grupo, primero los mejor calificados — promedio de votos de la comunidad, luego cantidad de votos, luego la nota curada (Google) de la ficha — y los sin calificación conservan su orden actual de la lista. El orden por calificación global, cuando la persona lo activa, manda sobre este. */
               out = out.map(function(p, i){ return {p: p, i: i}; }).sort(function(a, b){
                 var ra = a.p.isCoverage ? 1 : 0, rb = b.p.isCoverage ? 1 : 0;
                 if(ra !== rb) return ra - rb;
+                var ca = RATINGS_BY_NAME[normTxt(a.p.name)], cb = RATINGS_BY_NAME[normTxt(b.p.name)];
+                var aa = ca ? ca.sum/ca.count : null, ab = cb ? cb.sum/cb.count : null;
+                if(aa !== ab){ if(aa === null) return 1; if(ab === null) return -1; return ab - aa; }
+                var na = ca ? ca.count : 0, nb = cb ? cb.count : 0;
+                if(na !== nb) return nb - na;
+                var ga = a.p.rating ? a.p.rating.stars : null, gb = b.p.rating ? b.p.rating.stars : null;
+                if(ga !== gb){ if(ga === null) return 1; if(gb === null) return -1; return gb - ga; }
                 return a.i - b.i;
               }).map(function(w){ return w.p; });
             }
