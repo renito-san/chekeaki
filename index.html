@@ -1131,6 +1131,10 @@ function trackEvent(evento, negocio, cat, pueblo){
     var ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
     var body = 'entry.70156865=' + encodeURIComponent(evento) + '&entry.233873945=' + encodeURIComponent(negocio || '') + '&entry.1038984679=' + encodeURIComponent(cat || '') + '&entry.351830507=' + encodeURIComponent(pueblo || '') + '&entry.434887586=' + encodeURIComponent(ymd);
     fetch(EVENTS_FORM_URL, { method:'POST', mode:'no-cors', keepalive:true, headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body: body });
+    /* Espejo a GoatCounter (2026-12-07): los toques de llamada/WhatsApp también se cuentan en el panel de GoatCounter, junto a las visitas, para ver todo en un solo sitio. El formulario «Eventos» sigue siendo el registro original; esto no lo sustituye. */
+    if((evento === 'llamada' || evento === 'whatsapp') && window.goatcounter && typeof window.goatcounter.count === 'function'){
+      window.goatcounter.count({ path: '/toque/' + evento + '/' + (negocio || ''), title: evento + ': ' + (negocio || ''), event: true });
+    }
   }catch(e){}
 }
 function trackPueblo(p){ return (p && p.towns && p.towns.length) ? p.towns.join(', ') : ((p && p.town) || ''); }
