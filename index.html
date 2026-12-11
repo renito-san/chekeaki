@@ -2417,7 +2417,8 @@ wa.addEventListener('click', function(){ trackEvent('whatsapp', p.name, p.cat, t
           if(banner && isIOS && inApp && !standalone){
             var off = false;
             try{ off = localStorage.getItem('chekeaki_install_banner_off') === '1'; }catch(e){}
-            if(!off){
+            var forceBanner = /[?&]cintillo=1/.test(location.search || '');
+            if(!off || forceBanner){
               banner.removeAttribute('hidden');
               var closeBtn = document.getElementById('installBannerClose');
               if(closeBtn){ closeBtn.addEventListener('click', function(){
