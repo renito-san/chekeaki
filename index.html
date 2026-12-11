@@ -478,7 +478,6 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
-        <div class="sugg-chips" id="suggChips" role="group" aria-label="Sugerencias de búsqueda"></div>
         </div>
         <p class="search-note">Guardamos de forma anónima las búsquedas sin resultado para añadir categorías; no escribas datos personales</p>
                 <p style="text-align:center;font-size:.92rem;color:#ffc907;font-weight:600;margin:.4rem 0 0">Sin descargar nada — se abre aquí mismo, gratis.</p>
@@ -816,19 +815,6 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
             stickyEl.appendChild(b);
           });
         }
-
-        /* Sugerencias como chips (sustituyen al <datalist>, que varía por móvil) */
-        var SUGGESTIONS = CATS.map(function(c){ return c.name; }); // M1: chips generados desde CATS (todas las categorias)
-        var suggEl = document.getElementById('suggChips');
-        SUGGESTIONS.forEach(function(s){
-          var ch = document.createElement('button');
-          ch.type = 'button'; ch.className = 'sugg-chip'; ch.textContent = s;
-          ch.addEventListener('click', function(){
-            input.value = s; doExplicitSearch();
-            scrollToDir();
-          });
-          suggEl.appendChild(ch);
-        });
 
         /* Enlace directo por categoría (?cat=<slug>): lo usa la landing en inglés
            (chekeaki.com/cartel-en) para entrar ya filtrado. Espera a que carguen
