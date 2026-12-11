@@ -289,12 +289,13 @@
       .install-banner{background:#ffc907;color:#111827;border-radius:14px;padding:12px 14px;margin:10px 0 0;display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.45}
         .install-banner[hidden]{display:none}
         .install-banner p{margin:0;flex:1}
-        .install-banner button{flex:none;background:#111827;color:#ffc907;border:none;border-radius:999px;width:28px;height:28px;font-size:1.05rem;line-height:1;cursor:pointer;padding:0}
+        .install-banner button{flex:none;background:#111827;color:#ffc907;border:none;border-radius:999px;width:28px;height:28px;font-size:1.05rem;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+        .install-en{display:block;font-size:.82em;opacity:.72;margin-top:3px}
       .install-card{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:55;background:#111827;color:#f9fafb;border-radius:18px;padding:16px 18px 14px;box-shadow:0 18px 44px rgba(7,30,25,.42);animation:installUp .45s ease}
       .install-card[hidden]{display:none}
       @keyframes installUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
       @media (min-width:701px){.install-card{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 32px));bottom:18px;animation:installUpD .45s ease}@keyframes installUpD{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}}
-      .install-card-x{position:absolute;top:8px;right:10px;background:transparent;color:#9ca3af;border:none;font-size:1.25rem;line-height:1;cursor:pointer;padding:6px}
+      .install-card-x{position:absolute;top:6px;right:8px;background:transparent;color:#9ca3af;border:none;font-size:1.25rem;line-height:1;cursor:pointer;padding:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
       .install-card-main{display:flex;gap:14px;align-items:center}
       .install-card-text{flex:1;min-width:0}
       .install-card-title{margin:0 0 2px;font-weight:800;font-size:1.05rem}
@@ -440,7 +441,7 @@
   <body>
     <div class="wrap">
       <div class="install-banner" id="installBanner" hidden>
-        <p><strong>📲 Instala ChekEAki como app:</strong> estás dentro de otra aplicación y aquí no sale la opción. Toca el menú <strong>⋯</strong> o <strong>Compartir</strong> y elige <strong>«Abrir en Safari»</strong>. Ya en Safari: <strong>Compartir → «Añadir a pantalla de inicio»</strong>.</p>
+        <p><strong>📲 Instala ChekEAki:</strong> menú <strong>⋯</strong> → <strong>«Abrir en Safari»</strong>. En Safari: <strong>Compartir → «Añadir a pantalla de inicio»</strong>.<span class="install-en">Install ChekEAki: menu ⋯ → “Open in Safari”. In Safari: Share → “Add to Home Screen”.</span></p>
         <button type="button" id="installBannerClose" aria-label="Cerrar aviso">×</button>
       </div>
 
@@ -449,12 +450,12 @@
         <div class="install-card-main">
           <div class="install-card-text">
             <p class="install-card-title">ChekEAki como app:</p>
-            <p class="install-card-pitch">instálala y la tendrás a un toque en tu pantalla, con los teléfonos de los negocios a la mano — sin depender de que te compartan el enlace.</p>
+            <p class="install-card-pitch">ten los teléfonos de los negocios a un toque en tu pantalla.<span class="install-en">Every business phone number, one tap away on your home screen.</span></p>
           </div>
           <button type="button" class="install-card-btn" id="installCardBtn">📲 Instalar app</button>
         </div>
-        <p class="install-card-steps" id="installCardIos">En iPhone o iPad: toca <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba) y luego <strong>«Añadir a pantalla de inicio»</strong>. ChekEAki quedará como una app más en tu pantalla.</p>
-        <p class="install-card-steps" id="installCardMenu" hidden>Toca el menú <strong>⋮</strong> y luego <strong>«Instalar app»</strong> o <strong>«Añadir a pantalla de inicio»</strong>. ChekEAki quedará como una app más en tu pantalla.</p>
+        <p class="install-card-steps" id="installCardIos">En iPhone: <strong>Compartir</strong> → <strong>«Añadir a pantalla de inicio»</strong>.<span class="install-en">On iPhone: Share → “Add to Home Screen”.</span></p>
+        <p class="install-card-steps" id="installCardMenu" hidden>Toca el menú <strong>⋮</strong> → <strong>«Instalar app»</strong>.<span class="install-en">Tap ⋮ → “Install app”.</span></p>
       </div>
 
       <div class="hero-shell" id="topSearch">
@@ -470,7 +471,7 @@
         <div class="search-card">
         <div class="search-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="serviceInput" type="text" placeholder="Ej. plomero, electricista, alquiler de herramientas…" autocomplete="off" aria-label="¿Qué necesitas?" />
+          <input id="serviceInput" type="text" placeholder="Ej. plomero, electricista… o en inglés: plumber" autocomplete="off" aria-label="¿Qué necesitas?" />
           <button class="clear-btn" id="clearBtn" type="button" aria-label="Borrar búsqueda">✕</button>
           <button class="go-btn" id="goBtn" type="button" disabled>
             <span>Buscar</span>
