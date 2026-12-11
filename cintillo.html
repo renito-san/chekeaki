@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChekEAki — Vista previa del cintillo</title>
+<meta name="robots" content="noindex">
+<style>
+  body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fffef8;color:#111827;margin:0;padding:14px}
+  .nota{font-size:.9rem;color:#4b5563;line-height:1.5;margin:0 0 12px}
+  /* Copia exacta del cintillo real de la página principal */
+  .install-banner{background:#ffc907;color:#111827;border-radius:14px;padding:12px 14px;margin:10px 0 0;display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.45}
+  .install-banner[hidden]{display:none}
+  .install-banner p{margin:0;flex:1}
+  .install-banner button{flex:none;background:#111827;color:#ffc907;border:none;border-radius:999px;width:28px;height:28px;font-size:1.05rem;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+  .install-en{display:block;font-size:.82em;opacity:.72;margin-top:3px}
+  .pie{font-size:.85rem;color:#6b7280;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+  <p class="nota"><strong>Vista previa:</strong> así ve el cintillo un visitante nuevo que abre ChekEAki desde otra app (WhatsApp, Facebook, etc.).</p>
+  <div class="install-banner" id="installBanner">
+    <p><strong>📲 Instala ChekEAki:</strong> menú <strong>⋯</strong> → <strong>«Abrir en Safari»</strong>. En Safari: <strong>Compartir → «Añadir a pantalla de inicio»</strong>.<span class="install-en">Install ChekEAki: menu ⋯ → “Open in Safari”. In Safari: Share → “Add to Home Screen”.</span></p>
+    <button type="button" id="installBannerClose" aria-label="Cerrar aviso">×</button>
+  </div>
+  <p class="pie">Toca la × para probar el cierre (queda centrada en el círculo). Recarga la página para verlo de nuevo. Esta es una página de revisión — no es parte del directorio.</p>
+  <script>
+    document.getElementById('installBannerClose').addEventListener('click', function(){
+      document.getElementById('installBanner').setAttribute('hidden', '');
+    });
+  </script>
+</body>
+</html>
