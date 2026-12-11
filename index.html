@@ -826,6 +826,28 @@ function e(e){return Array.isArray?Array.isArray(e):u(e)===`[object Array]`}func
           suggEl.appendChild(ch);
         });
 
+        /* Enlace directo por categoría (?cat=<slug>): lo usa la landing en inglés
+           (chekeaki.com/cartel-en) para entrar ya filtrado. Espera a que carguen
+           los negocios aprobados antes de buscar, con tope de ~6 s. */
+        (function(){
+          var q = null;
+          try{ q = new URLSearchParams(location.search).get('cat'); }catch(e){}
+          if(!q) return;
+          var match = null;
+          CATS.forEach(function(c){ if(catSlug(c.name) === q) match = c; });
+          if(!match) return;
+          var tries = 0;
+          var iv = setInterval(function(){
+            tries++;
+            if(APPROVED_LOADED || tries > 40){
+              clearInterval(iv);
+              input.value = match.name;
+              doExplicitSearch();
+              scrollToDir();
+            }
+          }, 150);
+        })();
+
         function townLabel(){ return town === '__zona' ? 'el sureste de Puerto Rico' : town; }
         function townForQuery(){ return town === '__zona' ? 'Patillas Guayama Arroyo Maunabo Yabucoa Puerto Rico' : town + ', Puerto Rico'; }
         function service(){ return input.value.trim(); }
