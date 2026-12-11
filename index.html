@@ -484,6 +484,7 @@
         </div>
         </div>
         <p id="bizCount" style="text-align:center;font-size:.95rem;font-weight:700;color:#ffc907;margin:.5rem 0 0"></p>
+        <p id="bizCountEn" style="text-align:center;font-size:.76rem;font-weight:600;color:rgba(255,201,7,.72);margin:.15rem 0 0"></p>
         <p style="text-align:center;margin:.6rem 0 0"><button type="button" id="shareBtn" style="background:#ffc907;color:#111827;border:none;border-radius:999px;padding:.55rem 1.3rem;font-size:.95rem;font-weight:700;cursor:pointer">Compartir</button><button type="button" id="installBtn" hidden style="background:transparent;color:#ffc907;border:2px solid #ffc907;border-radius:999px;padding:.5rem 1.2rem;font-size:.95rem;font-weight:700;cursor:pointer;margin-left:.5rem">📲 Instalar app</button></p>
 
         <span class="lab" id="townLab">Pueblo</span>
@@ -2118,7 +2119,7 @@ wa.addEventListener('click', function(){ trackEvent('whatsapp', p.name, p.cat, t
             emptyState('Sin opciones verificadas para esa combinación en el directorio. Si activaste un filtro, quítalo arriba; prueba con otro pueblo — o busca en vivo con estos enlaces:');
           }
         }
-        function updateBizCount(){ var el = document.getElementById('bizCount'); if(!el) return; var seen = {}, n = 0; PROVIDERS.concat(APPROVED_PROVIDERS || []).forEach(function(p){ if(!p || !p.name) return; var digits = String(p.phone || '').replace(/\D/g, ''); if(digits.length > 10) digits = digits.slice(-10); var k = normTxt(p.name) + '|' + digits; if(!seen[k]){ seen[k] = 1; n++; } }); el.textContent = '✓ ' + n + ' negocios verificados del sureste'; }
+        function updateBizCount(){ var el = document.getElementById('bizCount'); if(!el) return; var seen = {}, n = 0; PROVIDERS.concat(APPROVED_PROVIDERS || []).forEach(function(p){ if(!p || !p.name) return; var digits = String(p.phone || '').replace(/\D/g, ''); if(digits.length > 10) digits = digits.slice(-10); var k = normTxt(p.name) + '|' + digits; if(!seen[k]){ seen[k] = 1; n++; } }); el.textContent = '✓ ' + n + ' negocios verificados del sureste'; var elEn = document.getElementById('bizCountEn'); if(elEn) elEn.textContent = n + ' verified businesses in the southeast'; }
         var shareBtn = document.getElementById('shareBtn'); if(shareBtn){ shareBtn.addEventListener('click', function(){ var sd = { title:'ChekEAki', text:'¿Se te dañó algo en la casa? En ChekEAki buscas el servicio, eliges el negocio y llamas directo, gratis. Plomeros, electricistas, mecánicos y más en el sureste de Puerto Rico.', url:'https://chekeaki.com/' }; if(navigator.share){ navigator.share(sd).catch(function(){}); } else { window.open('https://wa.me/?text=' + encodeURIComponent(sd.text + ' ' + sd.url), '_blank'); } }); }
             function refresh(){
           updateBizCount();
