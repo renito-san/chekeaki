@@ -114,6 +114,7 @@
       .search-box svg{flex:none;color:var(--brand)}
       .search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:1.05rem;font-weight:600;padding:12px 0;font-family:inherit}
       .search-box input::placeholder{color:var(--ink-soft);font-weight:400}
+      .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
       .clear-btn{border:0;background:var(--surface);color:var(--ink-soft);width:30px;height:30px;border-radius:999px;font-size:.9rem;line-height:1;display:none;align-items:center;justify-content:center;flex:none}
       .clear-btn.show{display:inline-flex}
       .go-btn{border:0;border-radius:999px;background:#ffc907;color:#111827;font-weight:800;font-size:.95rem;padding:12px 22px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:48px;box-shadow:none}
@@ -470,11 +471,11 @@
 
       <!-- ============ BUSCADOR ============ -->
       <section class="panel" aria-label="Buscador de ChekEAki">
-        <label class="lab" for="serviceInput">¿Qué necesitas?</label>
+        <label class="lab sr-only" for="serviceInput">¿Qué necesitas?</label>
         <div class="search-card">
         <div class="search-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="serviceInput" type="text" placeholder="Ej. plomero, electricista… o en inglés: plumber" autocomplete="off" aria-label="¿Qué necesitas?" />
+          <input id="serviceInput" type="text" placeholder="Ej. plomero o plumber…" autocomplete="off" aria-label="¿Qué necesitas?" />
           <button class="clear-btn" id="clearBtn" type="button" aria-label="Borrar búsqueda">✕</button>
           <button class="go-btn" id="goBtn" type="button" disabled>
             <span>Buscar</span>
